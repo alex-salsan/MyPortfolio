@@ -29,6 +29,7 @@ Portfolio personal como desarrollador Full-Stack: experiencia, proyectos, skills
 
 - **Contenido separado de la presentación**: textos, experiencia, proyectos y skills viven en `src/data/`, así que actualizar el portfolio no requiere tocar componentes.
 - **Carga bajo demanda**: cada fondo animado es un chunk independiente que solo se descarga si se elige. Los vídeos de YouTube muestran una portada y solo cargan el reproductor al pulsar play.
+- **Sin aceleración por hardware, sin rejilla 3D**: al cargar se comprueba si WebGL usa la tarjeta gráfica (`failIfMajorPerformanceCaveat` y el nombre del renderer). Si el navegador pinta por software, la rejilla 3D desaparece del selector y se usa otro fondo.
 - **Animaciones eficientes**: los desenfoques del Bokeh se pre-renderizan una sola vez, la deformación de la rejilla se calcula en la GPU y las animaciones liberan sus recursos al desmontarse.
 - **Accesibilidad**: navegación por teclado, estados ARIA (`aria-current`, `aria-pressed`, `aria-expanded`, pestañas con `role="tab"`), foco visible y respeto a `prefers-reduced-motion`, que detiene las animaciones.
 - **Capturas automáticas**: las imágenes de cada proyecto se importan con `import.meta.glob` desde su carpeta, sin escribir imports a mano.
@@ -42,7 +43,7 @@ src/
 │   └── projects/        # Capturas de cada proyecto destacado
 ├── components/
 │   ├── layout/          # Estructura de la página (Sidebar)
-│   └── ui/              # Componentes reutilizables (FeaturedProject, BrowserFrame, ProjectCard, VideoCard)
+│   └── ui/              # Componentes reutilizables (FeaturedProject, BrowserFrame, ProjectCard, VideoCard, Window)
 ├── data/                # Contenido del portfolio (experiencia, proyectos, skills, contacto)
 ├── features/
 │   ├── background/      # Fondos animados y su selector

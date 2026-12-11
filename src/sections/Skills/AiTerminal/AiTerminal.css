@@ -1,0 +1,173 @@
+.aiTerminalBlock {
+  margin-top: 3rem;
+
+  & .aiTerminalTitle {
+    color: var(--color-text-strong);
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Terminal look on top of the shared Window frame */
+.aiTerminal {
+  background: #111;
+  text-align: left;
+
+  & .windowTitle {
+    font-family: Consolas, 'Cascadia Code', monospace;
+  }
+
+  & .aiTerminalBody {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 1.6rem 1.8rem 1.8rem;
+    font-family: Consolas, 'Cascadia Code', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  & .aiTerminalStep {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  & .aiTerminalPrompt {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  /* Command lines work as the titles of each block */
+  & .aiTerminalStep > .aiTerminalLine:first-child {
+    font-size: 1.08rem;
+  }
+
+  & .aiTerminalCommand {
+    display: inline-block;
+    vertical-align: bottom;
+    white-space: nowrap;
+    color: var(--color-text-strong);
+    font-weight: 600;
+  }
+
+  & .aiTerminalOutput {
+    color: var(--color-text-muted);
+
+    &.highlight {
+      position: relative;
+      padding-left: 1.3rem;
+
+      &::before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: var(--color-accent);
+      }
+    }
+
+    &.heading {
+      color: var(--color-accent-soft);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    &.text {
+      color: var(--color-text-soft);
+    }
+  }
+
+  & .aiTerminalTools {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin-top: 0.2rem;
+
+    & li {
+      color: var(--color-accent-light);
+    }
+  }
+
+  & .aiTerminalCursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--color-accent-light);
+    animation: aiCursorBlink 1s steps(1) infinite;
+  }
+
+  /* Hidden until the terminal scrolls into view */
+  & .aiTerminalLine {
+    opacity: 0;
+  }
+
+  &.isVisible {
+    & .aiTerminalLine {
+      animation: aiLineIn 0.2s ease var(--delay) forwards;
+    }
+
+    /* The final state is the normal style: the animation only hides the
+       command before and while it types (a forwards fill could stop one
+       step short because of float rounding and hide the last letter) */
+    & .aiTerminalCommand {
+      animation: aiType var(--duration) steps(var(--chars)) var(--delay) backwards;
+    }
+  }
+}
+
+@keyframes aiLineIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reveals the command from left to right without cutting its last letter */
+@keyframes aiType {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes aiCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .aiTerminal .aiTerminalBody {
+    padding: 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .aiTerminal .aiTerminalStep > .aiTerminalLine:first-child {
+    font-size: 0.95rem;
+  }
+}
+
+/* Without motion: show the whole session at once */
+@media (prefers-reduced-motion: reduce) {
+  .aiTerminal {
+    & .aiTerminalLine,
+    &.isVisible .aiTerminalLine {
+      opacity: 1;
+      animation: none;
+    }
+
+    &.isVisible .aiTerminalCommand {
+      clip-path: none;
+      animation: none;
+    }
+
+    & .aiTerminalCursor {
+      animation: none;
+    }
+  }
+}

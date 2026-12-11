@@ -17,7 +17,6 @@ export const FEATURED_PROJECTS = [
     demo: 'https://dibujoastronomico-jesussalado.vercel.app',
     repo: 'https://github.com/alex-salsan/dibujos-astronomicos-web',
     theme: {
-      accent: '#4f98a3',
       titleFont: "'Cormorant Garamond', serif",
       titleSize: '2.3rem',
     },
@@ -38,11 +37,24 @@ export const FEATURED_PROJECTS = [
     repo: 'https://github.com/alex-salsan/Project-GameLog',
     note: 'La API está en un plan gratuito: la primera carga puede tardar unos segundos.',
     theme: {
-      accent: '#63c7be',
       titleFont: "'Press Start 2P', monospace",
       titleSize: '1.3rem',
     },
     screenshots: getScreenshots('gamelog'),
+  },
+  {
+    id: 'portfolio',
+    title: 'Este portfolio',
+    tagline: 'La web que estás viendo',
+    description: 'Portfolio personal hecho desde cero con React y Vite, con fondos animados interactivos y un playground de componentes React que se puede probar en vivo.',
+    highlights: [
+      'Tres fondos animados que reaccionan al cursor: rejilla 3D con shaders GLSL, bokeh y revelado',
+      'Playground de componentes con controles para cambiar sus props y ver el código',
+      'Navegación lateral que resalta la sección visible y respeta prefers-reduced-motion',
+    ],
+    tags: ['React', 'Vite', 'Three.js', 'GLSL', 'Canvas 2D', 'CSS'],
+    repo: 'https://github.com/alex-salsan/MyPortfolio',
+    screenshots: getScreenshots('portfolio'),
   },
 ]
 

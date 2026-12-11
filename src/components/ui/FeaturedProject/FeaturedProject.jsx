@@ -24,13 +24,13 @@ const FeaturedProject = ({
   return (
     <article className={`featuredProject ${reversed ? 'reversed' : ''}`} style={themeStyle}>
       <a
-        href={demo}
+        href={demo ?? repo}
         target="_blank"
         rel="noopener noreferrer"
         className="featuredMedia"
-        aria-label={`Abrir la demo de ${title}`}
+        aria-label={demo ? `Abrir la demo de ${title}` : `Ver el código de ${title}`}
       >
-        <BrowserFrame url={demo} title={title} screenshots={screenshots} />
+        <BrowserFrame url={demo ?? repo} title={title} screenshots={screenshots} />
       </a>
 
       <div className="featuredInfo">

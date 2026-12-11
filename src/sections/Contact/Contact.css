@@ -1,34 +1,95 @@
 .contactSection {
-  text-align: center;
+  & .contactWindow {
+    max-width: 640px;
+    margin-top: 2rem;
+  }
 
-  & p {
-    color: var(--color-text-muted);
-    margin-bottom: 2rem;
+  & .contactWindowBody {
+    padding: 2rem;
+  }
+
+  & .contactIntro {
+    color: var(--color-text-soft);
+    font-size: 1.05rem;
+    text-align: center;
+    margin-bottom: 1.6rem;
   }
 
   & .contactLinks {
     list-style: none;
     display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
 
-    & a {
-      display: inline-block;
-      color: var(--color-text-soft);
-      text-decoration: none;
-      padding: 0.7rem 1.4rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      transition:
-        border-color var(--transition),
-        color var(--transition);
+  & .contactLink {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text-soft);
+    text-decoration: none;
+    transition:
+      border-color var(--transition),
+      background var(--transition),
+      transform var(--transition-fast);
 
-      &:hover {
-        border-color: var(--color-accent);
-        color: var(--color-text-strong);
+    &:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-alpha);
+      transform: translateX(4px);
+
+      & .contactArrow {
+        color: var(--color-accent-light);
+        transform: translateX(4px);
       }
     }
+  }
+
+  & .contactIcon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-alpha);
+  }
+
+  & .contactText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  & .contactLabel {
+    color: var(--color-text-strong);
+    font-weight: 600;
+  }
+
+  & .contactDetail {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .contactArrow {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+    transition:
+      color var(--transition),
+      transform var(--transition-fast);
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection .contactWindowBody {
+    padding: 1.3rem;
   }
 }

@@ -7,18 +7,21 @@ const EMAIL = 'alex.salsan97@gmail.com'
 export const CONTACT_LINKS = [
   {
     label: 'LinkedIn',
+    detail: 'alejandro-salado',
     href: 'https://www.linkedin.com/in/alejandro-salado/',
     icon: linkedinIcon,
     external: true,
   },
   {
     label: 'GitHub',
+    detail: 'alex-salsan',
     href: 'https://github.com/alex-salsan',
     icon: githubIcon,
     external: true,
   },
   {
-    label: EMAIL,
+    label: 'Email',
+    detail: EMAIL,
     href: `mailto:${EMAIL}`,
     icon: emailIcon,
   },
